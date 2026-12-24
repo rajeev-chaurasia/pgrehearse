@@ -25,7 +25,7 @@ flowchart TB
   class new,report amber
 ```
 
-The app always gets the live database's answer. The copies are read in the background, so a slow or broken copy costs a check and never delays the app.
+The app always gets the live database's answer. The copies are read in the background, so the app never waits for one.
 
 | Verdict | Meaning |
 |---|---|
@@ -40,7 +40,7 @@ It never says "safe".
 Two correct databases often answer the same query differently. Data moves on between two reads, tied rows swap places, and `now()` changes every time.
 
 - **Two copies, not one.** The unchanged copy runs the same version as the live database, so what differs between the copies comes from the upgrade.
-- **Compared at the same moment.** Answers count only when both copies hold exactly the same changes, using Postgres's own replication position.
+- **Compared at the same moment.** A difference counts only when both copies hold exactly the same changes, using Postgres's own replication position.
 - **Confirmed three times.** The query then runs 20 more times on one frozen view of the data. If it disagrees with itself, it is not a problem.
 - **Only promised order counts.** Without `ORDER BY`, order is ignored. If a query sorts by a column it does not return, pgrehearse asks for that column too.
 - **Copies can be wrong together.** If both agree with each other but not with the app's answer, the live database is asked again, one read at a time.
@@ -54,12 +54,15 @@ Measured on one laptop, with a payments app at 300 to 500 requests a second and 
 | | Result |
 |---|---|
 | Random faults that reached the app's reads | **45 of 45** caught |
-| False alarms in 30 minutes with nothing wrong | **0** in 943,397 reads |
-| Reads that could be checked in those 30 minutes | **93.2%** |
-| App requests that failed while copies were stopped, frozen or slow | **0** of 67,728 |
+| False alarms in 30 minutes with nothing wrong | **0** in 943,397 reads, 93.2% of them checked |
+| App requests that failed in a run where copies were stopped, frozen and slowed | **0** of 67,728 |
 | Median request time without and with pgrehearse | **0.42 ms** and **0.48 ms** |
 
-**Random faults.** Each of 60 rounds starts from a fresh upgraded copy and adds ten random queries to the app. 54 rounds plant one random fault each, 17 kinds in all, such as lost rows, changed amounts, missing indexes, other sorting rules or removed permissions. A separate script, which shares no code with the checker, replays the app's reads on both copies and decides what was really affected. Nine faults touched nothing the app read, so they are not counted. Six rounds had no fault. In two of those, pgrehearse reported one slow query, and the script measured them as 2.4 and 6.3 times slower, because the upgraded copy stores its rows in another order.
+**Random faults.** Each of 60 rounds starts from a fresh upgraded copy and adds ten random queries to the app. 54 rounds plant one random fault each, 17 kinds in all, such as lost rows, changed amounts, missing indexes, other sorting rules or removed permissions. A separate script, which shares no code with the checker, replays the app's reads on both copies and decides what was really affected. Nine faults touched nothing the app read, so they are not counted. Six rounds had no fault. In two of those, pgrehearse reported one slow query, and the script measured them as 2.4 and 6.3 times slower, because the upgraded copy stores its rows in another order. Neither passed the script's own test for a slow query, which is over 3 times and over 2 ms slower in two measurements in a row.
+
+**Checked reads.** The 93.2% includes 27,977 reads that no tool can compare, such as random numbers or any ten rows. They are recognised and set aside.
+
+**Slow requests.** The slowest 1% took over 3.7 ms without pgrehearse, 2.3 ms with it, and 6.4 ms while the upgraded copy was stopped.
 
 **Chosen faults.** All ten known faults were caught, including a real move to a server that sorts text differently. Six subtler ones were written by hand, such as an invisible character in one name and an index that skips one row in fifty. Five were caught, and the sixth touched nothing the app read.
 
