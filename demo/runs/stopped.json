@@ -1,0 +1,680 @@
+{
+ "every_seconds": 5,
+ "app": {
+  "number of transactions actually processed": "29942",
+  "number of failed transactions": "0 (0.000%)",
+  "latency average": "1.809 ms",
+  "tps": "499.650302 (without initial connection time)",
+  "ok": true
+ },
+ "steps": [
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 2452,
+   "checked": 2287,
+   "matched": 2168,
+   "timing_gaps": 4,
+   "asked_live_again": 5,
+   "harmless": {
+    "answer changes every time": 64,
+    "rows in another order, none was asked for": 41,
+    "tied rows at the cut": 3,
+    "tied rows in another order": 11
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 151
+   },
+   "waiting": 14,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "samples": 13,
+     "unchanged_ms": 0.148,
+     "changed_ms": 0.156
+    },
+    {
+     "query": "select id, amount, now() as seen_at from payments where id = $1;",
+     "samples": 31,
+     "unchanged_ms": 0.077,
+     "changed_ms": 0.076
+    },
+    {
+     "query": "select id, amount from payments where customer_id = $1;",
+     "samples": 18,
+     "unchanged_ms": 0.104,
+     "changed_ms": 0.107
+    },
+    {
+     "query": "select id, random() as score from payments where id = $1;",
+     "samples": 22,
+     "unchanged_ms": 0.074,
+     "changed_ms": 0.063
+    },
+    {
+     "query": "select id, reference from payments where merchant_id = $1 limit 10;",
+     "samples": 35,
+     "unchanged_ms": 0.08,
+     "changed_ms": 0.085
+    },
+    {
+     "query": "select id, random() < 0.5 as sampled from payments where id = $1;",
+     "samples": 28,
+     "unchanged_ms": 0.071,
+     "changed_ms": 0.077
+    }
+   ],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 5010,
+   "checked": 4662,
+   "matched": 4409,
+   "timing_gaps": 4,
+   "asked_live_again": 5,
+   "harmless": {
+    "answer changes every time": 126,
+    "rows in another order, none was asked for": 91,
+    "stops early with no order given": 2,
+    "tied rows at the cut": 8,
+    "tied rows in another order": 26
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 325
+   },
+   "waiting": 23,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [
+    {
+     "query": "select id, random() as score from payments where id = $1;",
+     "samples": 40,
+     "unchanged_ms": 0.074,
+     "changed_ms": 0.072
+    },
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "samples": 40,
+     "unchanged_ms": 0.156,
+     "changed_ms": 0.163
+    },
+    {
+     "query": "select id, amount from payments where customer_id = $1;",
+     "samples": 46,
+     "unchanged_ms": 0.104,
+     "changed_ms": 0.097
+    }
+   ],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 7683,
+   "checked": 7180,
+   "matched": 6777,
+   "timing_gaps": 10,
+   "asked_live_again": 20,
+   "harmless": {
+    "answer changes every time": 200,
+    "rows in another order, none was asked for": 146,
+    "stops early with no order given": 5,
+    "tied rows at the cut": 13,
+    "tied rows in another order": 39
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 481,
+    "live answer kept changing": 6
+   },
+   "waiting": 15,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 10363,
+   "checked": 9687,
+   "matched": 9149,
+   "timing_gaps": 22,
+   "asked_live_again": 33,
+   "harmless": {
+    "answer changes every time": 272,
+    "rows in another order, none was asked for": 188,
+    "stops early with no order given": 11,
+    "tied rows at the cut": 16,
+    "tied rows in another order": 51
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 655,
+    "live answer kept changing": 7
+   },
+   "waiting": 13,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 13004,
+   "checked": 12004,
+   "matched": 11319,
+   "timing_gaps": 22,
+   "asked_live_again": 35,
+   "harmless": {
+    "answer changes every time": 348,
+    "rows in another order, none was asked for": 239,
+    "stops early with no order given": 12,
+    "tied rows at the cut": 19,
+    "tied rows in another order": 67
+   },
+   "unchecked": {
+    "copies did not catch up with the live database": 2,
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 833,
+    "live answer kept changing": 7
+   },
+   "waiting": 157,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 4
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 4
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 15595,
+   "checked": 14020,
+   "matched": 13199,
+   "timing_gaps": 22,
+   "asked_live_again": 45,
+   "harmless": {
+    "answer changes every time": 422,
+    "rows in another order, none was asked for": 285,
+    "stops early with no order given": 15,
+    "tied rows at the cut": 22,
+    "tied rows in another order": 77
+   },
+   "unchecked": {
+    "copies did not catch up with the live database": 12,
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1009,
+    "live answer kept changing": 7,
+    "too many differences to ask the live database about": 344
+   },
+   "waiting": 202,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 9
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 9
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "not enough proof",
+   "why": [
+    "a copy stopped updating",
+    "1 query could not be judged"
+   ],
+   "reads": 18219,
+   "checked": 14429,
+   "matched": 13576,
+   "timing_gaps": 22,
+   "asked_live_again": 54,
+   "harmless": {
+    "answer changes every time": 443,
+    "rows in another order, none was asked for": 288,
+    "stops early with no order given": 17,
+    "tied rows at the cut": 23,
+    "tied rows in another order": 82
+   },
+   "unchecked": {
+    "a copy stopped updating": 2107,
+    "copies did not catch up with the live database": 22,
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1206,
+    "live answer kept changing": 7,
+    "too many differences to ask the live database about": 446
+   },
+   "waiting": 0,
+   "copies": {
+    "changed": {
+     "state": "stopped updating",
+     "seconds_behind": 14
+    },
+    "unchanged": {
+     "state": "stopped updating",
+     "seconds_behind": 14
+    }
+   },
+   "problems": [],
+   "unsure": [
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "kind": "the copies differed, but this could not be confirmed",
+     "count": 1,
+     "example_args": [
+      "37"
+     ],
+     "rows_compared": "unchanged, changed",
+     "name": "trap_ties"
+    }
+   ],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "not enough proof",
+   "why": [
+    "a copy stopped updating",
+    "1 query could not be judged"
+   ],
+   "reads": 20815,
+   "checked": 14429,
+   "matched": 13576,
+   "timing_gaps": 22,
+   "asked_live_again": 54,
+   "harmless": {
+    "answer changes every time": 443,
+    "rows in another order, none was asked for": 288,
+    "stops early with no order given": 17,
+    "tied rows at the cut": 23,
+    "tied rows in another order": 82
+   },
+   "unchecked": {
+    "a copy stopped updating": 4538,
+    "copies did not catch up with the live database": 22,
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1371,
+    "live answer kept changing": 7,
+    "too many differences to ask the live database about": 446
+   },
+   "waiting": 0,
+   "copies": {
+    "changed": {
+     "state": "stopped updating",
+     "seconds_behind": 19
+    },
+    "unchanged": {
+     "state": "stopped updating",
+     "seconds_behind": 19
+    }
+   },
+   "problems": [],
+   "unsure": [
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "kind": "the copies differed, but this could not be confirmed",
+     "count": 1,
+     "example_args": [
+      "37"
+     ],
+     "rows_compared": "unchanged, changed",
+     "name": "trap_ties"
+    }
+   ],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "not enough proof",
+   "why": [
+    "a copy stopped updating",
+    "1 query could not be judged"
+   ],
+   "reads": 23445,
+   "checked": 14429,
+   "matched": 13576,
+   "timing_gaps": 22,
+   "asked_live_again": 54,
+   "harmless": {
+    "answer changes every time": 443,
+    "rows in another order, none was asked for": 288,
+    "stops early with no order given": 17,
+    "tied rows at the cut": 23,
+    "tied rows in another order": 82
+   },
+   "unchecked": {
+    "a copy stopped updating": 6977,
+    "copies did not catch up with the live database": 22,
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1562,
+    "live answer kept changing": 7,
+    "too many differences to ask the live database about": 446
+   },
+   "waiting": 0,
+   "copies": {
+    "changed": {
+     "state": "stopped updating",
+     "seconds_behind": 24
+    },
+    "unchanged": {
+     "state": "stopped updating",
+     "seconds_behind": 24
+    }
+   },
+   "problems": [],
+   "unsure": [
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "kind": "the copies differed, but this could not be confirmed",
+     "count": 1,
+     "example_args": [
+      "37"
+     ],
+     "rows_compared": "unchanged, changed",
+     "name": "trap_ties"
+    }
+   ],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "not enough proof",
+   "why": [
+    "a copy stopped updating",
+    "1 query could not be judged"
+   ],
+   "reads": 26180,
+   "checked": 14429,
+   "matched": 13576,
+   "timing_gaps": 22,
+   "asked_live_again": 54,
+   "harmless": {
+    "answer changes every time": 443,
+    "rows in another order, none was asked for": 288,
+    "stops early with no order given": 17,
+    "tied rows at the cut": 23,
+    "tied rows in another order": 82
+   },
+   "unchecked": {
+    "a copy stopped updating": 9520,
+    "copies did not catch up with the live database": 22,
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1753,
+    "live answer kept changing": 7,
+    "too many differences to ask the live database about": 446
+   },
+   "waiting": 1,
+   "copies": {
+    "changed": {
+     "state": "stopped updating",
+     "seconds_behind": 29
+    },
+    "unchanged": {
+     "state": "stopped updating",
+     "seconds_behind": 29
+    }
+   },
+   "problems": [],
+   "unsure": [
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "kind": "the copies differed, but this could not be confirmed",
+     "count": 1,
+     "example_args": [
+      "37"
+     ],
+     "rows_compared": "unchanged, changed",
+     "name": "trap_ties"
+    }
+   ],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "not enough proof",
+   "why": [
+    "a copy stopped updating",
+    "1 query could not be judged"
+   ],
+   "reads": 28752,
+   "checked": 14429,
+   "matched": 13576,
+   "timing_gaps": 22,
+   "asked_live_again": 54,
+   "harmless": {
+    "answer changes every time": 443,
+    "rows in another order, none was asked for": 288,
+    "stops early with no order given": 17,
+    "tied rows at the cut": 23,
+    "tied rows in another order": 82
+   },
+   "unchecked": {
+    "a copy stopped updating": 11925,
+    "copies did not catch up with the live database": 22,
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1921,
+    "live answer kept changing": 7,
+    "too many differences to ask the live database about": 446
+   },
+   "waiting": 0,
+   "copies": {
+    "changed": {
+     "state": "stopped updating",
+     "seconds_behind": 34
+    },
+    "unchanged": {
+     "state": "stopped updating",
+     "seconds_behind": 34
+    }
+   },
+   "problems": [],
+   "unsure": [
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "kind": "the copies differed, but this could not be confirmed",
+     "count": 1,
+     "example_args": [
+      "37"
+     ],
+     "rows_compared": "unchanged, changed",
+     "name": "trap_ties"
+    }
+   ],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "not enough proof",
+   "why": [
+    "only 46% of reads could be checked",
+    "a copy stopped updating",
+    "1 query could not be judged"
+   ],
+   "reads": 31303,
+   "checked": 14429,
+   "matched": 13576,
+   "timing_gaps": 22,
+   "asked_live_again": 54,
+   "harmless": {
+    "answer changes every time": 443,
+    "rows in another order, none was asked for": 288,
+    "stops early with no order given": 17,
+    "tied rows at the cut": 23,
+    "tied rows in another order": 82
+   },
+   "unchecked": {
+    "a copy stopped updating": 14276,
+    "copies did not catch up with the live database": 22,
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 2121,
+    "live answer kept changing": 7,
+    "too many differences to ask the live database about": 446
+   },
+   "waiting": 0,
+   "copies": {
+    "changed": {
+     "state": "stopped updating",
+     "seconds_behind": 39
+    },
+    "unchanged": {
+     "state": "stopped updating",
+     "seconds_behind": 39
+    }
+   },
+   "problems": [],
+   "unsure": [
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "kind": "the copies differed, but this could not be confirmed",
+     "count": 1,
+     "example_args": [
+      "37"
+     ],
+     "rows_compared": "unchanged, changed",
+     "name": "trap_ties"
+    }
+   ],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "not enough proof",
+   "why": [
+    "only 45% of reads could be checked",
+    "a copy stopped updating",
+    "1 query could not be judged"
+   ],
+   "reads": 31411,
+   "checked": 14429,
+   "matched": 13576,
+   "timing_gaps": 22,
+   "asked_live_again": 54,
+   "harmless": {
+    "answer changes every time": 443,
+    "rows in another order, none was asked for": 288,
+    "stops early with no order given": 17,
+    "tied rows at the cut": 23,
+    "tied rows in another order": 82
+   },
+   "unchecked": {
+    "a copy stopped updating": 14373,
+    "copies did not catch up with the live database": 22,
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 2132,
+    "live answer kept changing": 7,
+    "too many differences to ask the live database about": 446
+   },
+   "waiting": 0,
+   "copies": {
+    "changed": {
+     "state": "stopped updating",
+     "seconds_behind": 41.4
+    },
+    "unchanged": {
+     "state": "stopped updating",
+     "seconds_behind": 41.4
+    }
+   },
+   "problems": [],
+   "unsure": [
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "kind": "the copies differed, but this could not be confirmed",
+     "count": 1,
+     "example_args": [
+      "37"
+     ],
+     "rows_compared": "unchanged, changed",
+     "name": "trap_ties"
+    }
+   ],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": [
+    "disputes"
+   ]
+  }
+ ],
+ "evidence": {
+  "log": {
+   "unchanged": [
+    "2026-12-30 21:46:36.466 UTC [94] ERROR:  logical replication target relation \"public.disputes\" does not exist"
+   ],
+   "changed": [
+    "2026-12-30 21:46:36.466 UTC [94] ERROR:  logical replication target relation \"public.disputes\" does not exist"
+   ]
+  }
+ }
+}

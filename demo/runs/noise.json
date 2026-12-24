@@ -1,0 +1,976 @@
+{
+ "every_seconds": 5,
+ "app": {
+  "number of transactions actually processed": "29983",
+  "number of failed transactions": "0 (0.000%)",
+  "latency average": "1.390 ms",
+  "tps": "500.300977 (without initial connection time)",
+  "ok": true
+ },
+ "steps": [
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 2388,
+   "checked": 2205,
+   "matched": 2070,
+   "timing_gaps": 9,
+   "asked_live_again": 10,
+   "harmless": {
+    "answer changes every time": 79,
+    "rows in another order, none was asked for": 42,
+    "stops early with no order given": 1,
+    "tied rows at the cut": 2,
+    "tied rows in another order": 11
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 181
+   },
+   "waiting": 2,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [
+    {
+     "query": "select id, amount from payments where customer_id = $1;",
+     "samples": 14,
+     "unchanged_ms": 0.069,
+     "changed_ms": 0.077
+    },
+    {
+     "query": "select id, random() < 0.5 as sampled from payments where id = $1;",
+     "samples": 19,
+     "unchanged_ms": 0.057,
+     "changed_ms": 0.074
+    },
+    {
+     "query": "select id, reference from payments where merchant_id = $1 limit 10;",
+     "samples": 38,
+     "unchanged_ms": 0.071,
+     "changed_ms": 0.075
+    },
+    {
+     "query": "select id, random() as score from payments where id = $1;",
+     "samples": 25,
+     "unchanged_ms": 0.046,
+     "changed_ms": 0.057
+    },
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "samples": 17,
+     "unchanged_ms": 0.107,
+     "changed_ms": 0.103
+    },
+    {
+     "query": "select id, amount, now() as seen_at from payments where id = $1;",
+     "samples": 39,
+     "unchanged_ms": 0.061,
+     "changed_ms": 0.051
+    }
+   ],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 5021,
+   "checked": 4657,
+   "matched": 4396,
+   "timing_gaps": 9,
+   "asked_live_again": 10,
+   "harmless": {
+    "answer changes every time": 153,
+    "rows in another order, none was asked for": 75,
+    "stops early with no order given": 2,
+    "tied rows at the cut": 6,
+    "tied rows in another order": 25
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 356
+   },
+   "waiting": 8,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "samples": 38,
+     "unchanged_ms": 0.107,
+     "changed_ms": 0.104
+    },
+    {
+     "query": "select id, amount from payments where customer_id = $1;",
+     "samples": 35,
+     "unchanged_ms": 0.063,
+     "changed_ms": 0.069
+    },
+    {
+     "query": "select id, random() < 0.5 as sampled from payments where id = $1;",
+     "samples": 42,
+     "unchanged_ms": 0.056,
+     "changed_ms": 0.071
+    }
+   ],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 7697,
+   "checked": 7163,
+   "matched": 6740,
+   "timing_gaps": 10,
+   "asked_live_again": 15,
+   "harmless": {
+    "answer changes every time": 246,
+    "rows in another order, none was asked for": 116,
+    "stops early with no order given": 5,
+    "tied rows at the cut": 14,
+    "tied rows in another order": 42
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 518,
+    "live answer kept changing": 1
+   },
+   "waiting": 14,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 10279,
+   "checked": 9565,
+   "matched": 8988,
+   "timing_gaps": 16,
+   "asked_live_again": 22,
+   "harmless": {
+    "answer changes every time": 330,
+    "rows in another order, none was asked for": 162,
+    "stops early with no order given": 9,
+    "tied rows at the cut": 18,
+    "tied rows in another order": 58
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 695,
+    "live answer kept changing": 2
+   },
+   "waiting": 16,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 12910,
+   "checked": 12006,
+   "matched": 11279,
+   "timing_gaps": 23,
+   "asked_live_again": 33,
+   "harmless": {
+    "answer changes every time": 409,
+    "rows in another order, none was asked for": 208,
+    "stops early with no order given": 15,
+    "tied rows at the cut": 19,
+    "tied rows in another order": 76
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 882,
+    "live answer kept changing": 4
+   },
+   "waiting": 17,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 15613,
+   "checked": 14522,
+   "matched": 13638,
+   "timing_gaps": 27,
+   "asked_live_again": 39,
+   "harmless": {
+    "answer changes every time": 495,
+    "rows in another order, none was asked for": 251,
+    "stops early with no order given": 18,
+    "tied rows at the cut": 24,
+    "tied rows in another order": 96
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1061,
+    "live answer kept changing": 6
+   },
+   "waiting": 23,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 18286,
+   "checked": 16999,
+   "matched": 15957,
+   "timing_gaps": 32,
+   "asked_live_again": 51,
+   "harmless": {
+    "answer changes every time": 583,
+    "rows in another order, none was asked for": 302,
+    "stops early with no order given": 19,
+    "tied rows at the cut": 29,
+    "tied rows in another order": 109
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1248,
+    "live answer kept changing": 12
+   },
+   "waiting": 26,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 20879,
+   "checked": 19436,
+   "matched": 18267,
+   "timing_gaps": 38,
+   "asked_live_again": 63,
+   "harmless": {
+    "answer changes every time": 647,
+    "rows in another order, none was asked for": 346,
+    "stops early with no order given": 20,
+    "tied rows at the cut": 30,
+    "tied rows in another order": 126
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1402,
+    "live answer kept changing": 14
+   },
+   "waiting": 26,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 23543,
+   "checked": 21926,
+   "matched": 20607,
+   "timing_gaps": 50,
+   "asked_live_again": 81,
+   "harmless": {
+    "answer changes every time": 723,
+    "rows in another order, none was asked for": 397,
+    "stops early with no order given": 23,
+    "tied rows at the cut": 33,
+    "tied rows in another order": 143
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1578,
+    "live answer kept changing": 20
+   },
+   "waiting": 18,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 26172,
+   "checked": 24380,
+   "matched": 22925,
+   "timing_gaps": 54,
+   "asked_live_again": 89,
+   "harmless": {
+    "answer changes every time": 784,
+    "rows in another order, none was asked for": 451,
+    "stops early with no order given": 24,
+    "tied rows at the cut": 34,
+    "tied rows in another order": 162
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1749,
+    "live answer kept changing": 22
+   },
+   "waiting": 20,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 28835,
+   "checked": 26842,
+   "matched": 25226,
+   "timing_gaps": 60,
+   "asked_live_again": 99,
+   "harmless": {
+    "answer changes every time": 873,
+    "rows in another order, none was asked for": 500,
+    "stops early with no order given": 26,
+    "tied rows at the cut": 38,
+    "tied rows in another order": 179
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1946,
+    "live answer kept changing": 26
+   },
+   "waiting": 20,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 31433,
+   "checked": 29269,
+   "matched": 27509,
+   "timing_gaps": 65,
+   "asked_live_again": 106,
+   "harmless": {
+    "answer changes every time": 957,
+    "rows in another order, none was asked for": 541,
+    "stops early with no order given": 31,
+    "tied rows at the cut": 42,
+    "tied rows in another order": 189
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 2114,
+    "live answer kept changing": 28
+   },
+   "waiting": 21,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "no problems in what was checked",
+   "why": [],
+   "reads": 31547,
+   "checked": 29377,
+   "matched": 27608,
+   "timing_gaps": 71,
+   "asked_live_again": 117,
+   "harmless": {
+    "answer changes every time": 963,
+    "rows in another order, none was asked for": 544,
+    "stops early with no order given": 31,
+    "tied rows at the cut": 42,
+    "tied rows in another order": 189
+   },
+   "unchecked": {
+    "difference not confirmed in time": 2,
+    "follows a write in the same transaction": 2125,
+    "live answer kept changing": 31
+   },
+   "waiting": 12,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  }
+ ],
+ "evidence": {
+  "trap_time": {
+   "query": "select id, amount, now() as seen_at from payments where id = 1",
+   "unchanged": {
+    "fields": [
+     "id",
+     "amount",
+     "seen_at"
+    ],
+    "rows": [
+     [
+      "1",
+      "93760",
+      "2026-12-30 21:52:32.361885+00"
+     ]
+    ]
+   },
+   "changed": {
+    "fields": [
+     "id",
+     "amount",
+     "seen_at"
+    ],
+    "rows": [
+     [
+      "1",
+      "93760",
+      "2026-12-30 21:52:32.424247+00"
+     ]
+    ]
+   }
+  },
+  "trap_random": {
+   "query": "select id, random() as score from payments where id = 1",
+   "unchanged": {
+    "fields": [
+     "id",
+     "score"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.15009037499639644"
+     ]
+    ]
+   },
+   "changed": {
+    "fields": [
+     "id",
+     "score"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.36523711880554965"
+     ]
+    ]
+   }
+  },
+  "trap_order": {
+   "query": "select id, amount from payments where customer_id = 447",
+   "unchanged": {
+    "fields": [
+     "id",
+     "amount"
+    ],
+    "rows": [
+     [
+      "38633",
+      "29173"
+     ],
+     [
+      "75264",
+      "98967"
+     ],
+     [
+      "85597",
+      "78439"
+     ],
+     [
+      "150803",
+      "60720"
+     ]
+    ]
+   },
+   "changed": {
+    "fields": [
+     "id",
+     "amount"
+    ],
+    "rows": [
+     [
+      "85597",
+      "78439"
+     ],
+     [
+      "75264",
+      "98967"
+     ],
+     [
+      "38633",
+      "29173"
+     ],
+     [
+      "150803",
+      "60720"
+     ]
+    ]
+   }
+  },
+  "trap_first_ten": {
+   "query": "select id, reference from payments where merchant_id = 23 limit 10",
+   "unchanged": {
+    "fields": [
+     "id",
+     "reference"
+    ],
+    "rows": [
+     [
+      "299546",
+      "pay-2c70ef35191c"
+     ],
+     [
+      "247316",
+      "pay_2d888de32def"
+     ],
+     [
+      "59637",
+      "PAY-37151652f38c"
+     ],
+     [
+      "6244",
+      "pay_21f4c3b5591d"
+     ],
+     [
+      "117913",
+      "PAY-33dd308661a9"
+     ],
+     [
+      "212576",
+      "pay_3c9fac384455"
+     ],
+     [
+      "237324",
+      "pay_8015446eef21"
+     ],
+     [
+      "298284",
+      "pay_d66dd2891148"
+     ],
+     [
+      "137318",
+      "pay-7670cc4426a3"
+     ],
+     [
+      "35838",
+      "pay-ffbc391008d6"
+     ]
+    ]
+   },
+   "changed": {
+    "fields": [
+     "id",
+     "reference"
+    ],
+    "rows": [
+     [
+      "299546",
+      "pay-2c70ef35191c"
+     ],
+     [
+      "247316",
+      "pay_2d888de32def"
+     ],
+     [
+      "59637",
+      "PAY-37151652f38c"
+     ],
+     [
+      "6244",
+      "pay_21f4c3b5591d"
+     ],
+     [
+      "117913",
+      "PAY-33dd308661a9"
+     ],
+     [
+      "212576",
+      "pay_3c9fac384455"
+     ],
+     [
+      "237324",
+      "pay_8015446eef21"
+     ],
+     [
+      "298284",
+      "pay_d66dd2891148"
+     ],
+     [
+      "137318",
+      "pay-7670cc4426a3"
+     ],
+     [
+      "40167",
+      "Pay_1f18933ca1e5"
+     ]
+    ]
+   }
+  },
+  "trap_ties": {
+   "query": "select id, amount, created_at from payments where merchant_id = 1 order by created_at desc limit 20 offset 30",
+   "unchanged": {
+    "fields": [
+     "id",
+     "amount",
+     "created_at"
+    ],
+    "rows": [
+     [
+      "295870",
+      "79109",
+      "2026-11-27 09:00:00+00"
+     ],
+     [
+      "136505",
+      "93876",
+      "2026-11-27 08:00:00+00"
+     ],
+     [
+      "201781",
+      "6382",
+      "2026-11-27 05:00:00+00"
+     ],
+     [
+      "13882",
+      "59693",
+      "2026-11-27 04:00:00+00"
+     ],
+     [
+      "161325",
+      "27707",
+      "2026-11-27 03:00:00+00"
+     ],
+     [
+      "131186",
+      "22470",
+      "2026-11-26 23:00:00+00"
+     ],
+     [
+      "213420",
+      "82006",
+      "2026-11-26 16:00:00+00"
+     ],
+     [
+      "215333",
+      "3815",
+      "2026-11-26 16:00:00+00"
+     ],
+     [
+      "232602",
+      "12061",
+      "2026-11-26 15:00:00+00"
+     ],
+     [
+      "69378",
+      "25952",
+      "2026-11-26 11:00:00+00"
+     ],
+     [
+      "41061",
+      "46211",
+      "2026-11-26 10:00:00+00"
+     ],
+     [
+      "112075",
+      "91784",
+      "2026-11-26 05:00:00+00"
+     ],
+     [
+      "159595",
+      "93211",
+      "2026-11-26 00:00:00+00"
+     ],
+     [
+      "103509",
+      "3596",
+      "2026-11-25 17:00:00+00"
+     ],
+     [
+      "287308",
+      "82992",
+      "2026-11-25 17:00:00+00"
+     ],
+     [
+      "183439",
+      "42537",
+      "2026-11-25 15:00:00+00"
+     ],
+     [
+      "221091",
+      "57258",
+      "2026-11-25 15:00:00+00"
+     ],
+     [
+      "58439",
+      "57007",
+      "2026-11-25 10:00:00+00"
+     ],
+     [
+      "77942",
+      "89696",
+      "2026-11-25 10:00:00+00"
+     ],
+     [
+      "87663",
+      "13987",
+      "2026-11-25 09:00:00+00"
+     ]
+    ]
+   },
+   "changed": {
+    "fields": [
+     "id",
+     "amount",
+     "created_at"
+    ],
+    "rows": [
+     [
+      "295870",
+      "79109",
+      "2026-11-27 09:00:00+00"
+     ],
+     [
+      "136505",
+      "93876",
+      "2026-11-27 08:00:00+00"
+     ],
+     [
+      "201781",
+      "6382",
+      "2026-11-27 05:00:00+00"
+     ],
+     [
+      "13882",
+      "59693",
+      "2026-11-27 04:00:00+00"
+     ],
+     [
+      "161325",
+      "27707",
+      "2026-11-27 03:00:00+00"
+     ],
+     [
+      "131186",
+      "22470",
+      "2026-11-26 23:00:00+00"
+     ],
+     [
+      "213420",
+      "82006",
+      "2026-11-26 16:00:00+00"
+     ],
+     [
+      "215333",
+      "3815",
+      "2026-11-26 16:00:00+00"
+     ],
+     [
+      "232602",
+      "12061",
+      "2026-11-26 15:00:00+00"
+     ],
+     [
+      "69378",
+      "25952",
+      "2026-11-26 11:00:00+00"
+     ],
+     [
+      "41061",
+      "46211",
+      "2026-11-26 10:00:00+00"
+     ],
+     [
+      "112075",
+      "91784",
+      "2026-11-26 05:00:00+00"
+     ],
+     [
+      "159595",
+      "93211",
+      "2026-11-26 00:00:00+00"
+     ],
+     [
+      "103509",
+      "3596",
+      "2026-11-25 17:00:00+00"
+     ],
+     [
+      "287308",
+      "82992",
+      "2026-11-25 17:00:00+00"
+     ],
+     [
+      "183439",
+      "42537",
+      "2026-11-25 15:00:00+00"
+     ],
+     [
+      "221091",
+      "57258",
+      "2026-11-25 15:00:00+00"
+     ],
+     [
+      "77942",
+      "89696",
+      "2026-11-25 10:00:00+00"
+     ],
+     [
+      "58439",
+      "57007",
+      "2026-11-25 10:00:00+00"
+     ],
+     [
+      "87663",
+      "13987",
+      "2026-11-25 09:00:00+00"
+     ]
+    ]
+   }
+  }
+ }
+}

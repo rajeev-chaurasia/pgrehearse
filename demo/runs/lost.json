@@ -1,0 +1,944 @@
+{
+ "every_seconds": 5,
+ "app": {
+  "number of transactions actually processed": "30149",
+  "number of failed transactions": "0 (0.000%)",
+  "latency average": "1.532 ms",
+  "tps": "503.071399 (without initial connection time)",
+  "ok": true
+ },
+ "steps": [
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 2417,
+   "checked": 1897,
+   "matched": 1809,
+   "timing_gaps": 13,
+   "asked_live_again": 14,
+   "harmless": {
+    "answer changes every time": 78
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 139,
+    "same query already reported": 380
+   },
+   "waiting": 1,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [
+    {
+     "query": "select id, amount, now() as seen_at from payments where id = $1;",
+     "samples": 44,
+     "unchanged_ms": 0.084,
+     "changed_ms": 0.069
+    },
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "samples": 23,
+     "unchanged_ms": 0.151,
+     "changed_ms": 0.149
+    },
+    {
+     "query": "select id, amount from payments where customer_id = $1;",
+     "samples": 19,
+     "unchanged_ms": 0.108,
+     "changed_ms": 0.078
+    },
+    {
+     "query": "select id, reference from payments where merchant_id = $1 limit 10;",
+     "samples": 37,
+     "unchanged_ms": 0.101,
+     "changed_ms": 0.088
+    },
+    {
+     "query": "select id, random() < 0.5 as sampled from payments where id = $1;",
+     "samples": 18,
+     "unchanged_ms": 0.079,
+     "changed_ms": 0.084
+    },
+    {
+     "query": "select id, random() as score from payments where id = $1;",
+     "samples": 23,
+     "unchanged_ms": 0.076,
+     "changed_ms": 0.076
+    }
+   ],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 5063,
+   "checked": 3940,
+   "matched": 3775,
+   "timing_gaps": 13,
+   "asked_live_again": 14,
+   "harmless": {
+    "answer changes every time": 155
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 309,
+    "same query already reported": 808
+   },
+   "waiting": 6,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [
+    {
+     "query": "select id, random() < 0.5 as sampled from payments where id = $1;",
+     "samples": 42,
+     "unchanged_ms": 0.083,
+     "changed_ms": 0.083
+    },
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "samples": 47,
+     "unchanged_ms": 0.165,
+     "changed_ms": 0.152
+    },
+    {
+     "query": "select id, amount from payments where customer_id = $1;",
+     "samples": 41,
+     "unchanged_ms": 0.102,
+     "changed_ms": 0.082
+    }
+   ],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 7738,
+   "checked": 6021,
+   "matched": 5782,
+   "timing_gaps": 21,
+   "asked_live_again": 23,
+   "harmless": {
+    "answer changes every time": 229
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 499,
+    "live answer kept changing": 1,
+    "same query already reported": 1212
+   },
+   "waiting": 5,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 10389,
+   "checked": 8057,
+   "matched": 7749,
+   "timing_gaps": 25,
+   "asked_live_again": 27,
+   "harmless": {
+    "answer changes every time": 298
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 683,
+    "live answer kept changing": 1,
+    "same query already reported": 1640
+   },
+   "waiting": 8,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 12990,
+   "checked": 10047,
+   "matched": 9658,
+   "timing_gaps": 27,
+   "asked_live_again": 30,
+   "harmless": {
+    "answer changes every time": 378,
+    "rows in another order, none was asked for": 1
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 875,
+    "live answer kept changing": 2,
+    "same query already reported": 2054
+   },
+   "waiting": 12,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 15681,
+   "checked": 12114,
+   "matched": 11653,
+   "timing_gaps": 38,
+   "asked_live_again": 41,
+   "harmless": {
+    "answer changes every time": 450,
+    "rows in another order, none was asked for": 1
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 1051,
+    "live answer kept changing": 2,
+    "same query already reported": 2508
+   },
+   "waiting": 6,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 18328,
+   "checked": 14203,
+   "matched": 13651,
+   "timing_gaps": 42,
+   "asked_live_again": 46,
+   "harmless": {
+    "answer changes every time": 541,
+    "rows in another order, none was asked for": 1
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 1210,
+    "live answer kept changing": 3,
+    "same query already reported": 2904
+   },
+   "waiting": 8,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 20896,
+   "checked": 16191,
+   "matched": 15560,
+   "timing_gaps": 42,
+   "asked_live_again": 46,
+   "harmless": {
+    "answer changes every time": 620,
+    "rows in another order, none was asked for": 1
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 1365,
+    "live answer kept changing": 3,
+    "same query already reported": 3318
+   },
+   "waiting": 19,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 23508,
+   "checked": 18191,
+   "matched": 17490,
+   "timing_gaps": 53,
+   "asked_live_again": 60,
+   "harmless": {
+    "answer changes every time": 690,
+    "rows in another order, none was asked for": 1
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 1559,
+    "live answer kept changing": 5,
+    "same query already reported": 3742
+   },
+   "waiting": 11,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    },
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 26085,
+   "checked": 20177,
+   "matched": 19397,
+   "timing_gaps": 61,
+   "asked_live_again": 70,
+   "harmless": {
+    "answer changes every time": 769,
+    "rows in another order, none was asked for": 1
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 1734,
+    "live answer kept changing": 6,
+    "same query already reported": 4156
+   },
+   "waiting": 12,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 28828,
+   "checked": 22286,
+   "matched": 21420,
+   "timing_gaps": 63,
+   "asked_live_again": 73,
+   "harmless": {
+    "answer changes every time": 855,
+    "rows in another order, none was asked for": 1
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 1903,
+    "live answer kept changing": 7,
+    "same query already reported": 4614
+   },
+   "waiting": 18,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 31443,
+   "checked": 24285,
+   "matched": 23350,
+   "timing_gaps": 71,
+   "asked_live_again": 84,
+   "harmless": {
+    "answer changes every time": 924,
+    "rows in another order, none was asked for": 1
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 2091,
+    "live answer kept changing": 7,
+    "same query already reported": 5043
+   },
+   "waiting": 17,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    },
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 31554,
+   "checked": 24383,
+   "matched": 23442,
+   "timing_gaps": 80,
+   "asked_live_again": 95,
+   "harmless": {
+    "answer changes every time": 930,
+    "rows in another order, none was asked for": 1
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 2098,
+    "live answer kept changing": 8,
+    "same query already reported": 5060
+   },
+   "waiting": 5,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select id, reference, amount, status from payments where reference = $1;",
+     "kind": "rows missing",
+     "count": 5,
+     "example_args": [
+      "Pay_e1f483c9f3c8"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "161151 | Pay_e1f483c9f3c8 | 56590 | paid"
+     ],
+     "name": "reference"
+    },
+    {
+     "query": "select id, name from merchants order by name;",
+     "kind": "sort order changed",
+     "count": 5,
+     "rows_compared": "unchanged, changed",
+     "name": "names"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  }
+ ],
+ "evidence": {
+  "query": "select id, reference, amount, status from payments where reference = 'Pay_e1f483c9f3c8'",
+  "unchanged": {
+   "fields": [
+    "id",
+    "reference",
+    "amount",
+    "status"
+   ],
+   "rows": [
+    [
+     "161151",
+     "Pay_e1f483c9f3c8",
+     "56590",
+     "paid"
+    ]
+   ]
+  },
+  "changed": {
+   "fields": [
+    "id",
+    "reference",
+    "amount",
+    "status"
+   ],
+   "rows": []
+  },
+  "plans": {
+   "unchanged": [
+    "Index Scan using payments_reference on payments (actual rows=1 loops=1)",
+    "  Index Cond: (reference = 'Pay_e1f483c9f3c8'::text)",
+    "Planning Time: 0.324 ms",
+    "Execution Time: 0.055 ms"
+   ],
+   "changed": [
+    "Index Scan using payments_reference on payments (actual rows=0 loops=1)",
+    "  Index Cond: (reference = 'Pay_e1f483c9f3c8'::text)",
+    "Planning Time: 0.201 ms",
+    "Execution Time: 0.046 ms"
+   ]
+  },
+  "without_index": {
+   "fields": [
+    "id",
+    "reference",
+    "amount",
+    "status"
+   ],
+   "rows": [
+    [
+     "161151",
+     "Pay_e1f483c9f3c8",
+     "56590",
+     "paid"
+    ]
+   ]
+  },
+  "names": {
+   "query": "select id, name from merchants order by name limit 6",
+   "unchanged": {
+    "fields": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "381",
+      "South 00ec53c4"
+     ],
+     [
+      "433",
+      "South 019d385e"
+     ],
+     [
+      "245",
+      "South 0266e33d"
+     ],
+     [
+      "461",
+      "South 0353ab4c"
+     ],
+     [
+      "221",
+      "South 060ad924"
+     ],
+     [
+      "269",
+      "South 06138bc5"
+     ]
+    ]
+   },
+   "changed": {
+    "fields": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "138",
+      "east-013d4071"
+     ],
+     [
+      "134",
+      "east-02522a2b"
+     ],
+     [
+      "498",
+      "east-05f971b5"
+     ],
+     [
+      "158",
+      "east-06409663"
+     ],
+     [
+      "126",
+      "east-069059b7"
+     ],
+     [
+      "310",
+      "east-06eb61b8"
+     ]
+    ]
+   }
+  },
+  "neighbours": {
+   "unchanged": [
+    "Pay_e1f2362693f1",
+    "Pay_e1f321a3bb51",
+    "Pay_e1f483c9f3c8",
+    "Pay_e1f66d722d1d",
+    "Pay_e1f6779e15d9"
+   ],
+   "changed": [
+    "Pay_e1f321a3bb51",
+    "pay-e1f4370ba5e9",
+    "Pay_e1f483c9f3c8",
+    "pay-e1f4ca97aad8",
+    "PAY-e1f4fd6d0118"
+   ]
+  }
+ }
+}

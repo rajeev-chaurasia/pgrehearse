@@ -1,0 +1,1054 @@
+{
+ "every_seconds": 5,
+ "app": {
+  "number of transactions actually processed": "29942",
+  "number of failed transactions": "0 (0.000%)",
+  "latency average": "1.425 ms",
+  "tps": "499.726287 (without initial connection time)",
+  "ok": true
+ },
+ "steps": [
+  {
+   "verdict": "do not switch",
+   "why": [
+    "1 query gave a wrong answer, an error or none"
+   ],
+   "reads": 2435,
+   "checked": 2258,
+   "matched": 2113,
+   "timing_gaps": 5,
+   "asked_live_again": 7,
+   "harmless": {
+    "answer changes every time": 75,
+    "rows in another order, none was asked for": 55,
+    "stops early with no order given": 1,
+    "tied rows at the cut": 4,
+    "tied rows in another order": 9
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 174
+   },
+   "waiting": 3,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [
+    {
+     "query": "select id, amount from payments where customer_id = $1;",
+     "samples": 30,
+     "unchanged_ms": 0.08,
+     "changed_ms": 0.089
+    },
+    {
+     "query": "select id, amount, now() as seen_at from payments where id = $1;",
+     "samples": 39,
+     "unchanged_ms": 0.043,
+     "changed_ms": 0.047
+    },
+    {
+     "query": "select id, random() < 0.5 as sampled from payments where id = $1;",
+     "samples": 17,
+     "unchanged_ms": 0.054,
+     "changed_ms": 0.053
+    },
+    {
+     "query": "select id, random() as score from payments where id = $1;",
+     "samples": 19,
+     "unchanged_ms": 0.053,
+     "changed_ms": 0.062
+    },
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "samples": 15,
+     "unchanged_ms": 0.114,
+     "changed_ms": 0.113
+    },
+    {
+     "query": "select id, reference from payments where merchant_id = $1 limit 10;",
+     "samples": 48,
+     "unchanged_ms": 0.071,
+     "changed_ms": 0.074
+    }
+   ],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 5072,
+   "checked": 4690,
+   "matched": 4413,
+   "timing_gaps": 5,
+   "asked_live_again": 7,
+   "harmless": {
+    "answer changes every time": 140,
+    "rows in another order, none was asked for": 97,
+    "stops early with no order given": 6,
+    "tied rows at the cut": 6,
+    "tied rows in another order": 26
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 369
+   },
+   "waiting": 13,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [
+    {
+     "query": "select id, random() < 0.5 as sampled from payments where id = $1;",
+     "samples": 49,
+     "unchanged_ms": 0.048,
+     "changed_ms": 0.056
+    },
+    {
+     "query": "select id, random() as score from payments where id = $1;",
+     "samples": 45,
+     "unchanged_ms": 0.057,
+     "changed_ms": 0.061
+    },
+    {
+     "query": "select id, amount, created_at from payments where merchant_id = $1 order by created_at desc limit 20 offset 30;",
+     "samples": 40,
+     "unchanged_ms": 0.119,
+     "changed_ms": 0.119
+    }
+   ],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 7768,
+   "checked": 7215,
+   "matched": 6793,
+   "timing_gaps": 8,
+   "asked_live_again": 12,
+   "harmless": {
+    "answer changes every time": 205,
+    "rows in another order, none was asked for": 147,
+    "stops early with no order given": 10,
+    "tied rows at the cut": 11,
+    "tied rows in another order": 47
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 536,
+    "live answer kept changing": 2
+   },
+   "waiting": 15,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 10447,
+   "checked": 9712,
+   "matched": 9159,
+   "timing_gaps": 12,
+   "asked_live_again": 19,
+   "harmless": {
+    "answer changes every time": 272,
+    "rows in another order, none was asked for": 190,
+    "stops early with no order given": 12,
+    "tied rows at the cut": 14,
+    "tied rows in another order": 63
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 708,
+    "live answer kept changing": 5
+   },
+   "waiting": 22,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 13037,
+   "checked": 12130,
+   "matched": 11435,
+   "timing_gaps": 14,
+   "asked_live_again": 28,
+   "harmless": {
+    "answer changes every time": 347,
+    "rows in another order, none was asked for": 241,
+    "stops early with no order given": 13,
+    "tied rows at the cut": 17,
+    "tied rows in another order": 74
+   },
+   "unchecked": {
+    "follows a write in the same transaction": 882,
+    "live answer kept changing": 10
+   },
+   "waiting": 15,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 2,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 15694,
+   "checked": 14605,
+   "matched": 13765,
+   "timing_gaps": 21,
+   "asked_live_again": 44,
+   "harmless": {
+    "answer changes every time": 415,
+    "rows in another order, none was asked for": 296,
+    "stops early with no order given": 21,
+    "tied rows at the cut": 19,
+    "tied rows in another order": 86
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1060,
+    "live answer kept changing": 15
+   },
+   "waiting": 13,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 2,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 18220,
+   "checked": 16970,
+   "matched": 16007,
+   "timing_gaps": 21,
+   "asked_live_again": 44,
+   "harmless": {
+    "answer changes every time": 475,
+    "rows in another order, none was asked for": 340,
+    "stops early with no order given": 25,
+    "tied rows at the cut": 22,
+    "tied rows in another order": 97
+   },
+   "unchecked": {
+    "difference not confirmed in time": 1,
+    "follows a write in the same transaction": 1217,
+    "live answer kept changing": 15
+   },
+   "waiting": 17,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 3,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 20741,
+   "checked": 19303,
+   "matched": 18205,
+   "timing_gaps": 26,
+   "asked_live_again": 55,
+   "harmless": {
+    "answer changes every time": 545,
+    "rows in another order, none was asked for": 385,
+    "stops early with no order given": 26,
+    "tied rows at the cut": 26,
+    "tied rows in another order": 110
+   },
+   "unchecked": {
+    "difference not confirmed in time": 2,
+    "follows a write in the same transaction": 1385,
+    "live answer kept changing": 19,
+    "same query already reported": 21
+   },
+   "waiting": 11,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 5,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 23357,
+   "checked": 21491,
+   "matched": 20259,
+   "timing_gaps": 29,
+   "asked_live_again": 61,
+   "harmless": {
+    "answer changes every time": 613,
+    "rows in another order, none was asked for": 430,
+    "stops early with no order given": 26,
+    "tied rows at the cut": 29,
+    "tied rows in another order": 128
+   },
+   "unchecked": {
+    "difference not confirmed in time": 2,
+    "follows a write in the same transaction": 1576,
+    "live answer kept changing": 21,
+    "same query already reported": 253
+   },
+   "waiting": 14,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 5,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 26044,
+   "checked": 23741,
+   "matched": 22370,
+   "timing_gaps": 33,
+   "asked_live_again": 67,
+   "harmless": {
+    "answer changes every time": 697,
+    "rows in another order, none was asked for": 466,
+    "stops early with no order given": 27,
+    "tied rows at the cut": 32,
+    "tied rows in another order": 143
+   },
+   "unchecked": {
+    "difference not confirmed in time": 2,
+    "follows a write in the same transaction": 1747,
+    "live answer kept changing": 22,
+    "same query already reported": 516
+   },
+   "waiting": 16,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 5,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 28684,
+   "checked": 25971,
+   "matched": 24472,
+   "timing_gaps": 40,
+   "asked_live_again": 78,
+   "harmless": {
+    "answer changes every time": 758,
+    "rows in another order, none was asked for": 509,
+    "stops early with no order given": 29,
+    "tied rows at the cut": 36,
+    "tied rows in another order": 161
+   },
+   "unchecked": {
+    "difference not confirmed in time": 3,
+    "follows a write in the same transaction": 1920,
+    "live answer kept changing": 25,
+    "same query already reported": 752
+   },
+   "waiting": 13,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 5,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    },
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 31366,
+   "checked": 28220,
+   "matched": 26593,
+   "timing_gaps": 42,
+   "asked_live_again": 85,
+   "harmless": {
+    "answer changes every time": 827,
+    "rows in another order, none was asked for": 548,
+    "stops early with no order given": 29,
+    "tied rows at the cut": 36,
+    "tied rows in another order": 181
+   },
+   "unchecked": {
+    "difference not confirmed in time": 3,
+    "follows a write in the same transaction": 2106,
+    "live answer kept changing": 27,
+    "same query already reported": 995
+   },
+   "waiting": 15,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 5,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  },
+  {
+   "verdict": "do not switch",
+   "why": [
+    "2 queries gave a wrong answer, an error or none"
+   ],
+   "reads": 31533,
+   "checked": 28362,
+   "matched": 26729,
+   "timing_gaps": 44,
+   "asked_live_again": 88,
+   "harmless": {
+    "answer changes every time": 832,
+    "rows in another order, none was asked for": 549,
+    "stops early with no order given": 29,
+    "tied rows at the cut": 36,
+    "tied rows in another order": 181
+   },
+   "unchecked": {
+    "difference not confirmed in time": 3,
+    "follows a write in the same transaction": 2117,
+    "live answer kept changing": 28,
+    "same query already reported": 1011
+   },
+   "waiting": 12,
+   "copies": {
+    "changed": {
+     "state": "up to date",
+     "seconds_behind": 0
+    },
+    "unchanged": {
+     "state": "up to date",
+     "seconds_behind": 0
+    }
+   },
+   "problems": [
+    {
+     "query": "select date_trunc('day', created_at) as day, sum(amount) as total from payments where merchant_id = $1 group by 1 order by 1;",
+     "kind": "different values",
+     "count": 1,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "2026-10-29 00:00:00+00 | 661986"
+     ],
+     "only_second": [
+      "2026-10-29 00:00:00+00 | 661987"
+     ],
+     "name": "days"
+    },
+    {
+     "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = $1;",
+     "kind": "different values",
+     "count": 5,
+     "example_args": [
+      "114"
+     ],
+     "rows_compared": "unchanged, changed",
+     "only_first": [
+      "603 | 30221682"
+     ],
+     "only_second": [
+      "603 | 30221683"
+     ],
+     "name": "total"
+    }
+   ],
+   "unsure": [],
+   "slow": [],
+   "too_rare_to_time": [],
+   "tables_never_read": []
+  }
+ ],
+ "evidence": {
+  "query": "select count(*) as payments, sum(amount) as total from payments where merchant_id = '114'",
+  "unchanged": {
+   "fields": [
+    "payments",
+    "total"
+   ],
+   "rows": [
+    [
+     "606",
+     "30360041"
+    ]
+   ]
+  },
+  "changed": {
+   "fields": [
+    "payments",
+    "total"
+   ],
+   "rows": [
+    [
+     "606",
+     "30360042"
+    ]
+   ]
+  },
+  "row": {
+   "query": "select id, reference, merchant_id, amount, status from payments where id = 4242",
+   "unchanged": {
+    "fields": [
+     "id",
+     "reference",
+     "merchant_id",
+     "amount",
+     "status"
+    ],
+    "rows": [
+     [
+      "4242",
+      "pay-fe7ecc4de28b",
+      "114",
+      "10215",
+      "paid"
+     ]
+    ]
+   },
+   "changed": {
+    "fields": [
+     "id",
+     "reference",
+     "merchant_id",
+     "amount",
+     "status"
+    ],
+    "rows": [
+     [
+      "4242",
+      "pay-fe7ecc4de28b",
+      "114",
+      "10216",
+      "paid"
+     ]
+    ]
+   }
+  },
+  "payments": "302117"
+ }
+}
