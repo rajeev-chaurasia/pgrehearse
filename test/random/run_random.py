@@ -1,4 +1,4 @@
-"""Random faults and random queries against SameAnswer, judged by a script that
+"""Random faults and random queries against pgrehearse, judged by a script that
 shares no code with it.
 Usage: run_random.py random COUNT [SEED [PART PARTS]] | picked"""
 
@@ -22,7 +22,7 @@ squeeze = lambda sql: re.sub(r"\$\d+|:[a-z]+\b", "?", " ".join(sql.split()).rstr
 
 def fingerprint():
     """One hash over the code under test, to show that it stayed the same."""
-    files = [p for p in sorted(HERE.parent.parent.glob("*.go")) if not p.name.endswith("_test.go")] + [HERE.parent.parent / "bin" / "sameanswer"]
+    files = [p for p in sorted(HERE.parent.parent.glob("*.go")) if not p.name.endswith("_test.go")] + [HERE.parent.parent / "bin" / "pgrehearse"]
     return hashlib.sha256(b"".join(p.read_bytes() for p in files)).hexdigest()[:16]
 
 

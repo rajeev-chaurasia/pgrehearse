@@ -16,9 +16,9 @@ import (
 // running tool. test/run.py starts one and sets the address.
 func connect(t *testing.T, change func(*pgx.ConnConfig)) (*pgx.Conn, error) {
 	t.Helper()
-	address := os.Getenv("SAMEANSWER_TEST_URL")
+	address := os.Getenv("PGREHEARSE_TEST_URL")
 	if address == "" {
-		t.Skip("SAMEANSWER_TEST_URL is not set")
+		t.Skip("PGREHEARSE_TEST_URL is not set")
 	}
 	config, err := pgx.ParseConfig(address)
 	if err != nil {
@@ -188,9 +188,9 @@ func TestDriverOwnSettings(t *testing.T) {
 // TestToolCrash plays ten app connections that reconnect when they lose the
 // database, while run.py kills the tool.
 func TestToolCrash(t *testing.T) {
-	address := os.Getenv("SAMEANSWER_CRASH_URL")
+	address := os.Getenv("PGREHEARSE_CRASH_URL")
 	if address == "" {
-		t.Skip("SAMEANSWER_CRASH_URL is not set")
+		t.Skip("PGREHEARSE_CRASH_URL is not set")
 	}
 	const clients = 10
 	type seen struct {

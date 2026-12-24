@@ -223,7 +223,7 @@ func (c *copyConn) connect() error {
 
 	body := binary.BigEndian.AppendUint32(nil, protocolVersion)
 	for _, s := range []string{
-		"user", c.server.user, "database", c.server.db, "application_name", "sameanswer",
+		"user", c.server.user, "database", c.server.db, "application_name", "pgrehearse",
 		"default_transaction_read_only", "on",
 		"statement_timeout", fmt.Sprint(c.server.limit.Milliseconds()),
 	} {

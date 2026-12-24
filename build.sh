@@ -3,5 +3,5 @@
 set -e
 cd "$(dirname "$0")"
 export CGO_ENABLED=0 GOOS=linux
-go build -o bin/sameanswer .
+go build -o bin/pgrehearse .
 go test -c -o bin/driver.test .

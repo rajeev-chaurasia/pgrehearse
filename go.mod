@@ -1,4 +1,4 @@
-module github.com/rajeev-chaurasia/sameanswer
+module github.com/rajeev-chaurasia/pgrehearse
 
 go 1.25.0
 

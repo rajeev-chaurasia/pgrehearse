@@ -1,4 +1,4 @@
-"""Runs SameAnswer between a payments app and real Postgres databases: does it
+"""Runs pgrehearse between a payments app and real Postgres databases: does it
 find real faults, stay quiet otherwise, and stay out of the app's way?
 Usage: run.py faults | moved | quiet [minutes] | broken | driver | gaps | crash | slowcopies"""
 
@@ -96,7 +96,7 @@ def sh(*args, check=True, **kw):
 
 class Rig:
     def __init__(self, name):
-        self.name, self.net = name, f"sameanswer_{name}"
+        self.name, self.net = name, f"pgrehearse_{name}"
         self.volumes = []
         # Made up for each run and gone with its containers.
         self.password = secrets.token_hex(16)
@@ -208,7 +208,7 @@ class Rig:
     def start_tool(self, copy_password=None):
         sh("docker", "rm", "-f", self.box("tool"), check=False)
         sh("docker", "run", "-d", "--name", self.box("tool"), "--network", self.net,
-           "-v", f"{HERE.parent}/bin:/tool:ro", "-e", f"PGPASSWORD={copy_password or self.password}", "--entrypoint", "/tool/sameanswer", "postgres:16-alpine",
+           "-v", f"{HERE.parent}/bin:/tool:ro", "-e", f"PGPASSWORD={copy_password or self.password}", "--entrypoint", "/tool/pgrehearse", "postgres:16-alpine",
            "-live", self.box("live") + ":5432", "-unchanged", self.box("same") + ":5432", "-changed", self.box("new") + ":5432",
            "-user", "app", "-db", "postgres")
 
@@ -498,7 +498,7 @@ def driver():
 
         def run_tests(which):
             return sh("docker", "run", "--rm", "--network", rig.net, "-v", f"{HERE.parent}/bin:/tool:ro",
-                      "-e", f"SAMEANSWER_TEST_URL=postgres://app:{rig.password}@{rig.box('tool')}:6432/postgres",
+                      "-e", f"PGREHEARSE_TEST_URL=postgres://app:{rig.password}@{rig.box('tool')}:6432/postgres",
                       "--entrypoint", "/tool/driver.test", "postgres:16-alpine", "-test.v", "-test.run", which, check=False)
         rig.start_tool()
         tests = run_tests("Driver")
@@ -529,7 +529,7 @@ def crash():
             hosts = [rig.box("tool") + ":6432"]
             if name == "one of a pair":
                 sh("docker", "run", "-d", "--name", rig.box("app"), "--network", rig.net, "-v", f"{HERE.parent}/bin:/tool:ro",
-                   "-e", f"PGPASSWORD={rig.password}", "--entrypoint", "/tool/sameanswer", "postgres:16-alpine", "-live", rig.box("live") + ":5432",
+                   "-e", f"PGPASSWORD={rig.password}", "--entrypoint", "/tool/pgrehearse", "postgres:16-alpine", "-live", rig.box("live") + ":5432",
                    "-unchanged", rig.box("same") + ":5432", "-changed", rig.box("new") + ":5432", "-user", "app", "-db", "postgres")
                 hosts.append(rig.box("app") + ":6432")
 
@@ -541,7 +541,7 @@ def crash():
             t = threading.Thread(target=kill)
             t.start()
             done = sh("docker", "run", "--rm", "--network", rig.net, "-v", f"{HERE.parent}/bin:/tool:ro",
-                      "-e", f"SAMEANSWER_CRASH_URL=postgres://app:{rig.password}@{','.join(hosts)}/postgres",
+                      "-e", f"PGREHEARSE_CRASH_URL=postgres://app:{rig.password}@{','.join(hosts)}/postgres",
                       "--entrypoint", "/tool/driver.test", "postgres:16-alpine", "-test.v", "-test.run", "ToolCrash", check=False)
             t.join()
             out[name] = [l.strip() for l in done.stdout.splitlines() if "requests" in l or "FAIL" in l]
