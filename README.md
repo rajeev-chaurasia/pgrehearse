@@ -131,6 +131,7 @@ While a copy is stopped, the live database keeps old change logs for it on disk.
 | `checker.go`, `judge.go`, `sql.go` | Repeating reads and deciding what a difference means |
 | `monitor.go` | How far each copy has got |
 | `test/` | The payments app, the faults and the judge that scores random ones |
+| `demo/` | The demo page, the runs it replays and the script that records them |
 
 ## Credits
 

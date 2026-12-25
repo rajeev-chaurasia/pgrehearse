@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pgrehearse: test a Postgres upgrade on live traffic</title>
+<meta name="description" content="Recorded runs of pgrehearse, a tool that repeats an app's reads on an upgraded Postgres copy and finds the answers that would change.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">pgrehearse</a>
+  <p>Built by <a href="https://github.com/rajeev-chaurasia">Rajeev Chaurasia</a></p>
+  <a class="code-link" href="https://github.com/rajeev-chaurasia/pgrehearse">Code on GitHub</a>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Test a Postgres upgrade on live traffic</h1>
+    <p>After a database upgrade, a payment can go missing without any error. pgrehearse repeats an app's reads on two copies of its database, and finds the wrong answers before the switch.</p>
+  </section>
+
+  <nav class="runs" id="runs" aria-label="Recorded runs"></nav>
+
+  <section class="stage" aria-label="Recorded run">
+    <div class="verdict" id="verdict"><span id="mark"></span><div><strong id="says" role="status"></strong><span id="because"></span></div></div>
+    <div class="player">
+      <button id="play" type="button"></button>
+      <div class="track" id="track"></div>
+      <output id="clock"></output>
+    </div>
+    <div class="flow" id="flow"></div>
+    <dl class="counts" id="counts"></dl>
+  </section>
+  <p class="recorded" id="recorded"></p>
+
+  <section class="found" id="found"></section>
+  <div id="skipped"></div>
+
+  <section class="how">
+    <h2>How it knows a difference is real</h2>
+    <ol>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h5M16 12h5M8 6h8v12H8zM12 18v3"/></svg><h3>It sits in the middle</h3><p>A proxy in Go that speaks Postgres's own protocol. The app gets the live answer, and the copies are asked in the background.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h4M5 16h4M15 8h4M15 16h4"/></svg><h3>Same moment</h3><p>It reads each copy's replication position before and after the query. A difference counts only if all four match.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.200-5.100M5 4v4.500h4.500"/></svg><h3>Asked again</h3><p>Three differences in a row. Then 20 repeats on frozen data, to see if the query even agrees with itself.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h4M18 6v12M15 15l3 3 3-3"/></svg><h3>Only what was asked</h3><p>It reads the SQL. With no ORDER BY, another order is a right answer.</p></li>
+    </ol>
+  </section>
+
+  <section class="results">
+    <h2>Measured results</h2>
+    <dl>
+      <div><dt>random faults that reached the app's reads were caught</dt><dd>45 of 45</dd></div>
+      <div><dt>false alarms in 879,441 checked reads, over 30 minutes</dt><dd>0</dd></div>
+      <div><dt>of 67,728 app requests failed in a run where copies were stopped, frozen and slowed</dt><dd>0</dd></div>
+      <div><dt>added to the median request, from 0.42 to 0.48 ms</dt><dd>0.06 ms</dd></div>
+      <div><dt>requests failed when pgrehearse was killed on purpose</dt><dd>50 of 15,568</dd></div>
+      <div><dt>failed with two of them side by side</dt><dd>10 of 17,121</dd></div>
+    </dl>
+    <p>Six of the random rounds had no fault planted. In two of them it still said "do not switch", over one query that measured 2.4 and 6.3 times slower on the upgraded copy.</p>
+    <h3>What it does not check</h3>
+    <ul>
+      <li>Writes</li><li>Reads after a write in the same transaction</li><li>Sessions with their own settings</li><li>Rows the app never reads</li><li>Which rows come back when a query asks for any ten</li>
+    </ul>
+    <p>Measured on one laptop. The faults, and the script that scores them, were written for this project. None came from Postgres 17 itself. <a href="https://github.com/rajeev-chaurasia/pgrehearse#results">How it was measured</a></p>
+    <p>Inspired by <a href="https://stripe.dev/blog/database-mirroring-how-stripe-tests-database-changes-with-production-traffic">Stripe's Database Mirroring</a>, built for Postgres and with the answers compared too.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
