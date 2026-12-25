@@ -4,6 +4,8 @@ pgrehearse tests a Postgres upgrade on live traffic before the switch. It sits b
 
 An upgrade can go wrong without any error. After a move to a server that sorts text differently, for example, an index can stop finding rows that are still in the table. The app just gets fewer rows back.
 
+**[Open the demo](https://pgrehearse.vercel.app)**. It replays five recorded runs, from a lost payment to a healthy upgrade whose answers still differ.
+
 ## How it works
 
 ```mermaid
