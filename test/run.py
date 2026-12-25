@@ -509,6 +509,7 @@ def driver():
         rig.sql("new", "update payments set amount = amount + 1 where id = 42")
         rig.start_tool()
         run_tests("DriverReusableQueries")
+        time.sleep(6)  # a difference is only reported once it has been confirmed
         found = rig.stop_tool()["problems"]
         caught = [f["example_args"] for f in found] == [["42"]]
         print(f"{'CAUGHT' if caught else 'MISSED'}  one changed amount, quiet database, seen by the driver:", found)
