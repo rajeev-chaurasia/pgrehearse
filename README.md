@@ -37,6 +37,16 @@ The app always gets the live database's answer. The copies are read in the backg
 
 It never says "safe".
 
+## See it run
+
+A payments app works through pgrehearse, which prints a report every five seconds. One payment is then deleted from the upgraded copy, and nine seconds later the verdict is "do not switch".
+
+![Terminal output of the app, the deletion and the pgrehearse reports, which change from no problems to do not switch](docs/live-run.png)
+
+Each problem comes with the query, its values and the rows that differ, so it can be checked by hand. Here the database files were moved to a server that sorts text differently. The payment is still in the table, but the index no longer finds it.
+
+![A report of a missing row, then the same query run by hand on both copies: one row on the unchanged copy, none on the new server, and one again without the index](docs/lost-payment.png)
+
 ## Telling a real problem from noise
 
 Two correct databases often answer the same query differently. Data moves on between two reads, tied rows swap places, and `now()` changes every time.
@@ -58,13 +68,13 @@ Measured on one laptop, with a payments app at 300 to 500 requests a second and 
 | Random faults that reached the app's reads | **45 of 45** caught |
 | False alarms in 30 minutes with nothing wrong | **0** in 943,397 reads, 93.2% of them checked |
 | App requests that failed in a run where copies were stopped, frozen and slowed | **0** of 67,728 |
-| Median request time without and with pgrehearse | **0.42 ms** and **0.48 ms** |
+| Median request time without and with pgrehearse, in one run | **0.42 ms** and **0.48 ms** |
 
 **Random faults.** Each of 60 rounds starts from a fresh upgraded copy and adds ten random queries to the app. 54 rounds plant one random fault each, 17 kinds in all, such as lost rows, changed amounts, missing indexes, other sorting rules or removed permissions. A separate script, which shares no code with the checker, replays the app's reads on both copies and decides what was really affected. Nine faults touched nothing the app read, so they are not counted. Six rounds had no fault. In two of those, pgrehearse reported one slow query, and the script measured them as 2.4 and 6.3 times slower, because the upgraded copy stores its rows in another order. Neither passed the script's own test for a slow query, which is over 3 times and over 2 ms slower in two measurements in a row.
 
 **Checked reads.** The 93.2% includes 27,977 reads that no tool can compare, such as random numbers or any ten rows. They are recognised and set aside.
 
-**Slow requests.** The slowest 1% took over 3.7 ms without pgrehearse, 2.3 ms with it, and 6.4 ms while the upgraded copy was stopped.
+**Request times on a busy laptop.** The app, the tool and all three databases share one machine, so times vary a lot. In five more pairs of runs with other programs open, the median was 0.48 to 0.61 ms without pgrehearse and 0.58 to 0.98 ms with it. The slowest 1% took over 3.5 to 22 ms without it and 8.6 to 68 ms with it, and it was slower in every pair.
 
 **Chosen faults.** All ten known faults were caught, including a real move to a server that sorts text differently. Six subtler ones were written by hand, such as an invisible character in one name and an index that skips one row in fifty. Five were caught, and the sixth touched nothing the app read.
 
@@ -133,6 +143,7 @@ While a copy is stopped, the live database keeps old change logs for it on disk.
 | `checker.go`, `judge.go`, `sql.go` | Repeating reads and deciding what a difference means |
 | `monitor.go` | How far each copy has got |
 | `test/` | The payments app, the faults and the judge that scores random ones |
+| `docs/` | The pictures on this page |
 | `demo/` | The demo page, the runs it replays and the script that records them |
 
 ## Credits
