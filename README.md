@@ -116,10 +116,11 @@ Unit tests run with `go test ./...`.
    grant execute on function pg_replication_origin_progress(text, boolean) to app;
    ```
 
-4. Start pgrehearse and point the app at port 6432.
+4. Build pgrehearse for your machine, start it, and point the app at port 6432. `build.sh` makes a Linux copy for the tests, so use this one instead.
 
    ```bash
-   PGPASSWORD=... bin/pgrehearse -live live:5432 -unchanged same:5432 -changed new:5432 -user app -db shop
+   go build -o bin/pgrehearse-local .
+   PGPASSWORD=... bin/pgrehearse-local -live live:5432 -unchanged same:5432 -changed new:5432 -user app -db shop
    ```
 
 A report is printed every five seconds as one line of JSON, with each problem's query, values and differing rows. Reads on the copies are always sent as read-only.
